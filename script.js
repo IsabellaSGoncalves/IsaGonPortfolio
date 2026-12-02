@@ -6,7 +6,9 @@ const PROJECTS = [
     year: "2024 - 1º Semestre e 2º Semestre",
     desc: "Rede social inclusiva para pessoas autistas, com foco em comunicação e interação social, oferecendo recursos de acessibilidade e personalização para atender às necessidades específicas da comunidade.",
     tech: ["React", "JavaScript", "Firebase"],
-    img: "Images/MeetTea.png"
+    img: "Images/MeetTea.png",
+    imgCard: "Images/meettea_card.png",
+    theme: "meet-tea"
   },
   {
     title: "Seren",
@@ -15,7 +17,9 @@ const PROJECTS = [
     year: "2025 - 1º Semestre",
     desc: "Sistema de gerenciamento para psicólogos, com funcionalidades de cadastro de pacientes, registro de agendamentos visando otimizar a gestão do psicólogo.",
     tech: ["React", "MongoDB", "Node.js", "Express"],
-    img: "Images/Seren.png"
+    img: "Images/Seren.png",
+    imgCard: "Images/seren_card.png",
+    theme: "seren"
   },
   {
     title: "Pindorama",
@@ -24,7 +28,9 @@ const PROJECTS = [
     year: "2025 - 2º Semestre",
     desc: "Pindorama é uma aplicação web para difundir conteúdos sobre o Patrimônio Cultural Imaterial Brasileiro. O projeto visa promover a preservação e valorização das tradições culturais do Brasil.",
     tech: ["Ruby on Rails", "Python", "React", "Docker", "PostGreSQL"],
-    img: "Images/Pindorama.png"
+    img: "Images/Pindorama.png",
+    imgCard: "Images/pindorama_card.png",
+    theme: "pindorama"
   },
   {
     title: "Poupas",
@@ -33,7 +39,20 @@ const PROJECTS = [
     year: "2026 - 1º Semestre",
     desc: "O Poupas é um aplicativo mobile de gamificação para educação financeira voltado para o público infanto-juvenil. O objetivo do aplicativo é ensinar conceitos de economia e finanças de forma divertida.",
     tech: ["Flutter", ".NET", "Dart", "GO", "PostGreSQL"],
-    img: "Images/Poupas.png"
+    img: "Images/Poupas.png",
+    imgCard: "Images/poupas_card.png",
+    theme: "poupas"
+  },
+  {
+    title: "Greenhouse",
+    url: "https://github.com/TheLovelace/Greenhouse",
+    tag: "Multi-platform Full-stack Developer",
+    year: "2026 - 2º Semestre",
+    desc: "O Greenhouse é uma aplicação web e mobile para monitoramento de estufas inteligentes, permitindo o controle de temperatura, umidade e iluminação, além de fornecer alertas em tempo real para otimizar o crescimento das plantas e reduzir desperdícios.",
+    tech: ["Kotlin", "Jetpack Compose", "Spring Boot", "PostGreSQL"],
+    img: "Images/Greenhouse.png",
+    imgCard: "Images/greenhouse_card.png",
+    theme: "greenhouse"
   }
 ];
 
@@ -91,6 +110,47 @@ document.getElementById("nextBtn").addEventListener("click", () => {
 });
 
 renderProject();
+
+const modal = document.getElementById("projModal");
+
+function openModal() {
+  const project = PROJECTS[activeIndex];
+
+  modal.className = `an-modal an-modal--${project.theme}`;
+  modal.setAttribute("aria-label", project.title);
+  document.getElementById("modalTag").textContent = project.tag;
+  document.getElementById("modalTitle").textContent = project.title;
+  document.getElementById("modalYear").textContent = project.year;
+  document.getElementById("modalDesc").textContent = project.desc;
+  document.getElementById("modalImg").src = project.imgCard || project.img;
+  document.getElementById("modalImg").alt = project.title;
+  document.getElementById("modalLink").href = project.url;
+
+  modal.querySelectorAll(".an-modal-decor").forEach((decor) => {
+    decor.hidden = decor.dataset.theme !== project.theme;
+  });
+
+  const tech = document.getElementById("modalTech");
+  tech.innerHTML = "";
+  project.tech.forEach((t) => {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = t;
+    item.appendChild(label);
+    tech.appendChild(item);
+  });
+
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+
+document.getElementById("openModal").addEventListener("click", openModal);
+document.getElementById("projImgWrap").addEventListener("click", openModal);
+document.getElementById("closeModal").addEventListener("click", () => modal.close());
+// Clique fora do painel (no próprio <dialog>) também fecha; Esc é nativo.
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) modal.close();
+});
 
 const tickerTrack = document.getElementById("tickerTrack");
 const items = Array.from({ length: 12 }, () =>

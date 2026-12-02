@@ -894,3 +894,1290 @@ a {
         width: 60%;
     }
 }
+
+.an-carousel-img-wrap {
+    cursor: pointer;
+}
+
+.an-modal-open,
+.an-modal-open.q-btn {
+    align-self: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--accent);
+    border-radius: 0;
+    color: var(--accent) !important;
+    background: rgba(215, 200, 222, 0.08);
+    cursor: pointer;
+    font-family: "Cinzel", serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+}
+
+.an-modal-open .q-btn__content {
+    color: var(--accent);
+}
+
+.an-modal-open:hover {
+    background: rgba(215, 200, 222, 0.18);
+}
+
+/* ---------- Estrutura comum ---------- */
+
+html:has(.an-modal[open]) {
+    overflow: hidden;
+}
+
+.an-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 4rem 2.5rem;
+    border: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    background: transparent;
+}
+
+.an-modal[open] {
+    display: flex;
+}
+
+.an-modal::backdrop {
+    background: rgba(8, 7, 11, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+.an-modal *,
+.an-modal *::before,
+.an-modal *::after {
+    box-sizing: border-box;
+}
+
+.an-modal-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    width: 100%;
+    max-width: 62rem;
+    margin: auto;
+    animation: an-modal-in 0.35s ease;
+}
+
+@keyframes an-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem) scale(0.97);
+    }
+}
+
+.an-modal-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.an-modal-decor[hidden] {
+    display: none;
+}
+
+.an-deco {
+    position: absolute;
+    display: block;
+    max-width: none;
+}
+
+.an-modal-head,
+.an-modal-media,
+.an-modal-info,
+.an-modal-foot {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+}
+
+.an-modal-head {
+    grid-area: head;
+}
+
+.an-modal-media {
+    grid-area: media;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.an-modal-media img,
+.an-modal-media .q-img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.an-modal-info {
+    grid-area: info;
+}
+
+.an-modal-foot {
+    grid-area: foot;
+}
+
+.an-modal-title {
+    margin: 0;
+    line-height: 1.1;
+}
+
+.an-modal-tag,
+.an-modal-year,
+.an-modal-desc {
+    margin: 0;
+}
+
+.an-modal-desc {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.an-modal-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.an-modal-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.an-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 5;
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font: 600 1.5rem/1 "Poppins", sans-serif;
+    transition: transform 0.2s ease;
+}
+
+.an-modal-close:hover {
+    transform: scale(1.1);
+}
+
+.an-modal :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* ---------- Poupas: balão mordido, maçã e gatinho ---------- */
+
+.an-modal--poupas .an-modal-panel {
+    grid-template: "head head" auto "media info" auto "foot foot" auto / 1.1fr 1fr;
+    gap: 1.5rem 2rem;
+    padding: 3.5rem 3rem 2.5rem;
+    color: #5c2323;
+    font-family: "Poppins", sans-serif;
+}
+
+.an-modal--poupas .an-modal-panel::before,
+.an-modal--poupas .an-modal-panel::after {
+    --inset: 0px;
+    --grow: 0px;
+    position: absolute;
+    inset: var(--inset);
+    z-index: -1;
+    border-radius: 3.5rem;
+    background: #efc152;
+    content: "";
+    -webkit-mask:
+        radial-gradient(circle calc(2rem + var(--grow)) at calc(100% - 5.4rem + var(--inset)) calc(0.2rem - var(--inset)), transparent 98%, #000),
+        radial-gradient(circle calc(3rem + var(--grow)) at calc(100% - 1.6rem + var(--inset)) calc(1.8rem - var(--inset)), transparent 98%, #000);
+    -webkit-mask-composite: source-in;
+    mask:
+        radial-gradient(circle calc(2rem + var(--grow)) at calc(100% - 5.4rem + var(--inset)) calc(0.2rem - var(--inset)), transparent 98%, #000),
+        radial-gradient(circle calc(3rem + var(--grow)) at calc(100% - 1.6rem + var(--inset)) calc(1.8rem - var(--inset)), transparent 98%, #000);
+    mask-composite: intersect;
+}
+
+.an-modal--poupas .an-modal-panel::after {
+    --inset: 4px;
+    --grow: 4px;
+    border-radius: calc(3.5rem - 4px);
+    background: linear-gradient(100deg, #fff8e4 45%, #ffe9bd);
+}
+
+.an-modal--poupas .an-modal-close {
+    top: -0.3rem;
+    right: 0.2rem;
+    border: 3px solid #a92f30;
+    color: #fff8e4;
+    background: #d44544;
+}
+
+.an-modal--poupas .an-modal-tag {
+    position: absolute;
+    top: -4.6rem;
+    left: 1.5rem;
+    max-width: calc(100% - 8rem);
+    padding: 0.45rem 1.75rem;
+    border: 3px solid #efc152;
+    border-radius: 2rem;
+    background: #fdd475;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transform: rotate(-3deg);
+}
+
+.an-modal--poupas .an-modal-title {
+    font-size: 2.6rem;
+    font-weight: 600;
+}
+
+.an-modal--poupas .an-modal-year {
+    color: #a92f30;
+    font-weight: 500;
+}
+
+.an-modal--poupas .an-modal-media {
+    align-self: center;
+    border: 4px solid #d44544;
+    border-radius: 2rem;
+    aspect-ratio: 1310 / 698;
+}
+
+.an-modal--poupas .an-modal-tech li {
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    background: #fdd475;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transform: rotate(-2deg);
+}
+
+.an-modal--poupas .an-modal-tech li:nth-child(3n + 2) {
+    color: #fff8e4;
+    background: #c43a3b;
+    transform: rotate(2deg);
+}
+
+.an-modal--poupas .an-modal-tech li:nth-child(3n) {
+    background: #b9dc6b;
+}
+
+.an-modal--poupas .an-modal-foot {
+    display: flex;
+    min-height: 10rem;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    border: 4px solid #93b83a;
+    border-radius: 2.5rem;
+    background:
+        radial-gradient(ellipse 55% 160% at 100% 100%, #ffe0a0 99%, transparent),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 2rem, transparent 2rem 5rem),
+        repeating-linear-gradient(rgba(255, 255, 255, 0.18) 0 2rem, transparent 2rem 4.5rem),
+        #c0e26f;
+}
+
+.an-modal--poupas .an-modal-link {
+    padding: 0.8rem 1.6rem;
+    border-radius: 2rem;
+    color: #fff8e4;
+    background: #a92f30;
+    font-weight: 600;
+}
+
+.an-modal--poupas .an-modal-decor {
+    z-index: 1;
+}
+
+.poupas-tail {
+    top: -1.85rem;
+    left: 0.35rem;
+    width: 3.75rem;
+}
+
+.poupas-half {
+    right: 9rem;
+    bottom: 3rem;
+    width: 9.5rem;
+}
+
+.poupas-mascot {
+    right: 11.5rem;
+    bottom: 4.95rem;
+    width: 4.5rem;
+}
+
+.poupas-apple {
+    right: 24rem;
+    bottom: 7.5rem;
+    width: 3.2rem;
+}
+
+.poupas-squiggle {
+    right: 27.5rem;
+    bottom: 9.5rem;
+    width: 5rem;
+}
+
+.poupas-poup {
+    right: 16.4rem;
+    bottom: 3.2rem;
+    width: 10.1rem;
+}
+
+.poupas-star {
+    width: 2rem;
+}
+
+.poupas-star.b {
+    right: 4rem;
+    bottom: 10rem;
+}
+
+.poupas-star.c {
+    right: 22.4rem;
+    bottom: 7.4rem;
+    width: 1rem;
+}
+
+.poupas-star.d {
+    right: 19rem;
+    bottom: 8.75rem;
+    width: 3.75rem;
+    transform: rotate(10deg);
+}
+
+.poupas-star.e {
+    right: 26.6rem;
+    bottom: 3.2rem;
+    width: 4.5rem;
+    transform: rotate(-8deg);
+}
+
+.poupas-star.f {
+    right: 6.5rem;
+    bottom: 6.7rem;
+    width: 2.75rem;
+    transform: rotate(15deg);
+}
+
+.poupas-star.g {
+    right: 3.4rem;
+    bottom: 3.7rem;
+    width: 4.1rem;
+    transform: rotate(8deg);
+}
+
+/* ---------- Meet-TEA: área de trabalho e janelas ---------- */
+
+.an-modal--meet-tea .an-modal-panel {
+    grid-template: "head head" auto "media info" auto "media foot" auto / 1.35fr 1fr;
+    gap: 1.75rem 0;
+    padding: 4.5rem 5.5rem 3rem;
+    border: 4px solid #6a5bc7;
+    border-radius: 0.75rem;
+    color: #54459f;
+    background:
+        linear-gradient(#7fbfe6, #7fbfe6) 0 0 / 100% 3rem no-repeat,
+        repeating-conic-gradient(#d3e9f2 0 25%, #deeff6 0 50%) 0 0 / 1.25rem 1.25rem;
+    font-family: "Nunito", sans-serif;
+}
+
+.an-modal--meet-tea .an-modal-close {
+    top: 0.4rem;
+    right: 0.5rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 2px solid #6a5bc7;
+    border-radius: 0.2rem;
+    color: #6a5bc7;
+    background: #fffef6;
+}
+
+.an-modal--meet-tea .an-modal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    font-family: "Pixelify Sans", monospace;
+}
+
+.an-modal--meet-tea .an-modal-title {
+    flex: 1 1 100%;
+    order: -1;
+    font-size: 2.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.an-modal--meet-tea .an-modal-tag {
+    padding: 0.15rem 0.75rem;
+    border: 2px solid #6a5bc7;
+    background: #fffef6;
+}
+
+.an-modal--meet-tea .an-modal-media,
+.an-modal--meet-tea .an-modal-info,
+.an-modal--meet-tea .an-modal-foot {
+    border: 3px solid #6a5bc7;
+    background: #fffef6;
+    box-shadow: 10px 10px 0 #6a5bc7;
+}
+
+.an-modal--meet-tea .an-modal-media {
+    align-self: start;
+    padding: 4.4rem 2.4rem 1.2rem 1.2rem;
+    aspect-ratio: auto;
+}
+
+/* abas e barra de endereço do navegador */
+.an-modal--meet-tea .an-modal-media::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2.2rem;
+    border-bottom: 2px solid #6a5bc7;
+    background: #7fbfe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='34'%3E%3Cg fill='%23deeff6' stroke='%236a5bc7' stroke-width='2'%3E%3Cpath d='M66 35L78 9H156L168 35ZM168 35L180 9H258L270 35Z'/%3E%3C/g%3E%3Cg fill='%23fffef6' stroke='%236a5bc7' stroke-width='2'%3E%3Ccircle cx='16' cy='18' r='5' fill='%236a5bc7'/%3E%3Ccircle cx='32' cy='18' r='5' fill='%23bfe0f2'/%3E%3Ccircle cx='48' cy='18' r='5'/%3E%3C/g%3E%3Cpath d='M280 20H292M286 14V26' stroke='%236a5bc7' stroke-width='2'/%3E%3C/svg%3E") left bottom no-repeat;
+    content: "";
+}
+
+.an-modal--meet-tea .an-modal-media::after {
+    position: absolute;
+    top: 2.2rem;
+    right: 0;
+    left: 0;
+    height: 2.2rem;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34' fill='none' stroke='%236a5bc7' stroke-width='2'%3E%3Cpath d='M26 17H12L18 11M12 17L18 23M36 17H50L44 11M50 17L44 23'/%3E%3C/svg%3E") left center no-repeat,
+        linear-gradient(#fffef6, #fffef6) calc(3.9rem + 2px) center / calc(100% - 6.3rem - 4px) calc(1.1rem - 4px) no-repeat,
+        linear-gradient(#6a5bc7, #6a5bc7) 3.9rem center / calc(100% - 6.3rem) 1.1rem no-repeat;
+    content: "";
+}
+
+.an-modal--meet-tea .an-modal-media img,
+.an-modal--meet-tea .an-modal-media .q-img {
+    position: relative;
+    height: auto;
+    border: 2px solid #6a5bc7;
+    aspect-ratio: 1272 / 694;
+}
+
+.an-modal--meet-tea .an-modal-media .q-img img {
+    position: absolute;
+    height: 100%;
+    border: 0;
+}
+
+.an-modal--meet-tea .an-modal-info {
+    z-index: 1;
+    margin-left: -1.5rem;
+    padding: 3.2rem 1.25rem 1.25rem;
+}
+
+.an-modal--meet-tea .an-modal-info::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border-bottom: 2px solid #6a5bc7;
+    background: #bfe0f2;
+    content: "♥ ♡ ♡   Chat Box";
+    font: 400 1rem/1.9rem "Pixelify Sans", monospace;
+    white-space: pre;
+}
+
+.an-modal--meet-tea .an-modal-tech li {
+    padding: 0.15rem 0.7rem;
+    border: 2px solid #6a5bc7;
+    background: #deeff6;
+    box-shadow: 3px 3px 0 #6a5bc7;
+    font-family: "Pixelify Sans", monospace;
+}
+
+.an-modal--meet-tea .an-modal-foot {
+    z-index: 2;
+    align-self: start;
+    margin: 0 0 0 1rem;
+    padding: 1rem 1.25rem 1.25rem;
+    text-align: right;
+}
+
+.an-modal--meet-tea .an-modal-foot::before {
+    display: block;
+    margin-bottom: 1rem;
+    padding-bottom: 1.6rem;
+    background:
+        repeating-linear-gradient(90deg, #6a5bc7 0 7px, transparent 7px 10px) 4px calc(100% - 4px) / 72% 0.7rem no-repeat,
+        linear-gradient(#6a5bc7, #6a5bc7) 0 100% / 100% 2px no-repeat,
+        linear-gradient(#6a5bc7, #6a5bc7) 0 calc(100% - 1.1rem) / 100% 2px no-repeat;
+    content: "Preparando o chá...";
+    font-family: "Pixelify Sans", monospace;
+    text-align: left;
+}
+
+.an-modal--meet-tea .an-modal-link {
+    padding: 0.3rem 0.9rem;
+    border: 2px solid #6a5bc7;
+    color: #fffef6;
+    background: #6a5bc7;
+    font-family: "Pixelify Sans", monospace;
+}
+
+.meet-hearts {
+    top: 0.85rem;
+    left: 1rem;
+    width: 4.5rem;
+}
+
+.meet-search {
+    top: 0.85rem;
+    left: 38%;
+    width: 13rem;
+}
+
+.meet-status {
+    top: 0.75rem;
+    right: 3.5rem;
+    width: 6.5rem;
+}
+
+.meet-icon {
+    width: 3.2rem;
+}
+
+.meet-icon.a {
+    top: 4.5rem;
+    left: 1.1rem;
+}
+
+.meet-icon.b {
+    top: 9rem;
+    left: 1.1rem;
+}
+
+.meet-icon.c {
+    top: 13.5rem;
+    left: 1.1rem;
+}
+
+.meet-icon.d {
+    top: 4.5rem;
+    right: 1.1rem;
+}
+
+.an-modal--meet-tea .an-modal-decor {
+    z-index: 3;
+}
+
+/* ---------- Pindorama: cordel colorido ---------- */
+
+.an-modal--pindorama .an-modal-panel {
+    grid-template: "head head" auto "media info" auto "foot foot" auto / 1.2fr 1fr;
+    gap: 2rem 2.25rem;
+    padding: 2.5rem 2.5rem 0;
+    border: 1.25rem solid #f5c548;
+    border-radius: 3.5rem;
+    color: #4a1d12;
+    background: #f9ecd4;
+    font-family: "Nunito", sans-serif;
+}
+
+.an-modal--pindorama .an-modal-close {
+    top: 1.6rem;
+    right: 1.6rem;
+    color: #f9ecd4;
+    background: #6238fa;
+}
+
+.an-modal--pindorama .an-modal-head {
+    display: flex;
+    min-height: 15rem;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Boogaloo", cursive;
+    text-align: center;
+}
+
+.an-modal--pindorama .an-modal-title {
+    order: -1;
+    margin: auto;
+    padding: 0.6rem 2rem;
+    border-radius: 3rem 2rem 3.5rem 2.2rem;
+    color: #6238fa;
+    background: #f9ecd4;
+    font-size: clamp(2.8rem, 8vw, 4.8rem);
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+}
+
+.an-modal--pindorama .an-modal-tag {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 1.25rem;
+    color: #fff6e2;
+    background: #cf3516;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+}
+
+.an-modal--pindorama .an-modal-year {
+    margin-top: 0.6rem;
+    color: #0a6e3b;
+    font-size: 1.2rem;
+}
+
+.an-modal--pindorama .an-modal-media {
+    align-self: center;
+    border: 0.7rem solid #ea492b;
+    border-radius: 1.5rem;
+    aspect-ratio: 1900 / 911;
+}
+
+.an-modal--pindorama .an-modal-info {
+    align-self: center;
+}
+
+.an-modal--pindorama .an-modal-desc {
+    font-size: 1.1rem;
+}
+
+/* faixa de paleta: pílulas sobrepostas */
+.an-modal--pindorama .an-modal-tech {
+    gap: 0.5rem 0;
+    padding-left: 1.1rem;
+}
+
+.an-modal--pindorama .an-modal-tech li {
+    margin-left: -1.1rem;
+    position: relative;
+    z-index: calc(5 - var(--i, 0));
+    padding: 0.5rem 1.1rem;
+    border-radius: 2rem;
+    background: #f59bcb;
+    font-family: "Boogaloo", cursive;
+    font-size: 1.1rem;
+}
+
+.an-modal--pindorama .an-modal-tech li + li {
+    padding-left: 1.9rem;
+}
+
+.an-modal--pindorama .an-modal-tech li:nth-child(2) {
+    --i: 1;
+    background: #f5c548;
+}
+
+.an-modal--pindorama .an-modal-tech li:nth-child(3) {
+    --i: 2;
+    color: #fff6e2;
+    background: #cf3516;
+}
+
+.an-modal--pindorama .an-modal-tech li:nth-child(4) {
+    --i: 3;
+    color: #fff6e2;
+    background: #077a3f;
+}
+
+.an-modal--pindorama .an-modal-tech li:nth-child(5) {
+    --i: 4;
+    color: #fff6e2;
+    background: #6238fa;
+}
+
+.an-modal--pindorama .an-modal-foot {
+    text-align: center;
+}
+
+.an-modal--pindorama .an-modal-link {
+    padding: 0.9rem 3rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    color: #fff6e2;
+    background: #6238fa;
+    font-family: "Boogaloo", cursive;
+    font-size: 1.3rem;
+}
+
+.pindorama-sun {
+    top: 1.25rem;
+    left: 1.25rem;
+    width: calc(100% - 2.5rem);
+    height: 13.5rem;
+    border-radius: 2rem 2rem 3rem 3rem;
+}
+
+.pindorama-leaf {
+    bottom: 1rem;
+    left: 0.75rem;
+    width: 5.5rem;
+    transform: rotate(-90deg);
+}
+
+.pindorama-pineapple {
+    right: 2rem;
+    bottom: -0.5rem;
+    width: 5rem;
+    transform: rotate(10deg);
+}
+
+.pindorama-burst.a {
+    right: 6.5rem;
+    bottom: -0.75rem;
+    width: 3.5rem;
+}
+
+.pindorama-burst.b {
+    top: 16.5rem;
+    left: 3.5rem;
+    width: 4.5rem;
+}
+
+/* ---------- Seren: agenda rosa ---------- */
+
+.an-modal--seren .an-modal-panel {
+    grid-template: "media head" auto "media info" 1fr "media foot" auto / 1fr 1.05fr;
+    column-gap: 2.5rem;
+    max-width: 72rem;
+    min-height: 37rem;
+    padding: 2.75rem 2.5rem 0 3.5rem;
+    border: 2px solid #c9718f;
+    border-radius: 2rem;
+    color: #8a3a58;
+    background:
+        radial-gradient(circle at 0 50%, #f9ecf1 0.8rem, #c9718f 0.8rem calc(0.8rem + 2px), transparent calc(0.8rem + 2.5px)) 0 0 / 1.2rem 2rem repeat-y,
+        linear-gradient(90deg, #f3c1d1 70%, #efb4c7);
+    font-family: "Nunito", sans-serif;
+}
+
+/* folha da agenda */
+.an-modal--seren .an-modal-panel::before {
+    grid-area: 1 / 2 / -1 / 3;
+    margin: 0 0 0 -0.75rem;
+    border: 2px solid #d98aa6;
+    border-bottom: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: #fbf1f5;
+    content: "";
+}
+
+.an-modal--seren .an-modal-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: #fbf1f5;
+    background: #a8446a;
+}
+
+.an-modal--seren .an-modal-head {
+    grid-area: head;
+    padding: 1.75rem 6.5rem 0 1.25rem;
+}
+
+.an-modal--seren .an-modal-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.an-modal--seren .an-modal-title {
+    margin-top: 0.4rem;
+    color: #b9547a;
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    transform-origin: left;
+}
+
+/* marcador de página */
+.an-modal--seren .an-modal-year {
+    position: absolute;
+    top: -0.5rem;
+    right: 1.75rem;
+    width: 4.75rem;
+    padding: 1.5rem 0.4rem 1.9rem;
+    color: #fff;
+    background: #b9547a;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.an-modal--seren .an-modal-media {
+    align-self: center;
+    margin: 2rem 0 4rem;
+    padding: 1rem;
+    border: 2px solid #d98aa6;
+    border-radius: 1.5rem;
+    background: #fbf1f5;
+    box-shadow: 0.9rem 0.5rem 0 #dc94ae;
+    aspect-ratio: 3 / 2;
+    transform: rotate(-5deg);
+}
+
+.an-modal--seren .an-modal-media::after {
+    position: absolute;
+    inset: 0.6rem;
+    border: 2px dashed #d98aa6;
+    border-radius: 1rem;
+    content: "";
+}
+
+.an-modal--seren .an-modal-media > img,
+.an-modal--seren .an-modal-media > .q-img {
+    inset: 1.2rem;
+    width: calc(100% - 2.4rem);
+    height: calc(100% - 2.4rem);
+    border-radius: 0.6rem;
+}
+
+.an-modal--seren .an-modal-media img {
+    object-fit: contain !important;
+}
+
+.an-modal--seren .an-modal-info {
+    padding: 1.5rem 1.25rem 0;
+}
+
+.an-modal--seren .an-modal-desc {
+    font-size: 1.15rem;
+}
+
+.an-modal--seren .an-modal-tech {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.9rem;
+    font-size: 1.1rem;
+}
+
+.an-modal--seren .an-modal-tech li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #a8446a;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.an-modal--seren .an-modal-tech li::before {
+    flex: 1;
+    order: 1;
+    height: 0.6rem;
+    background:
+        radial-gradient(circle at 0.3rem 50%, #b9547a 0.28rem, transparent 0.3rem),
+        repeating-linear-gradient(90deg, #d07f9d 0 5px, transparent 5px 9px) 0.8rem 50% / 100% 2px no-repeat;
+    content: "";
+}
+
+.an-modal--seren .an-modal-tech li::after {
+    order: 2;
+    padding: 0.1rem 1rem;
+    color: #fff;
+    background: #b9547a;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.4rem) 50%, 100% 100%, 0 100%, 0.4rem 50%);
+    content: "Stack";
+    font-size: 0.75rem;
+}
+
+.an-modal--seren .an-modal-foot {
+    padding: 1.75rem 1.25rem 2rem;
+}
+
+.an-modal--seren .an-modal-link {
+    padding: 0.7rem 1.75rem;
+    border-radius: 2rem;
+    color: #fff;
+    background: #a8446a;
+    font-weight: 700;
+}
+
+.seren-garland {
+    top: 0;
+    left: 1.5rem;
+    width: 24rem;
+}
+
+/* ---------- Greenhouse: estufa floral ---------- */
+
+.an-modal--greenhouse .an-modal-panel {
+    grid-template: "tech head" auto "tech media" auto "tech desc" auto "foot foot" auto / 13.5rem 1fr;
+    gap: 1.25rem 2rem;
+    padding: 3.5rem 4rem 3rem;
+    border: 1px solid #c8b274;
+    border-radius: 1.5rem;
+    color: #24391f;
+    background:
+        radial-gradient(ellipse at 65% 30%, rgba(255, 255, 250, 0.85), transparent 60%),
+        linear-gradient(120deg, #bccaa8, #e9eedd 45%, #c6d3b3);
+    box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.35);
+    font-family: "Nunito", sans-serif;
+}
+
+.an-modal--greenhouse .an-modal-decor {
+    z-index: 1;
+}
+
+.an-modal--greenhouse .an-modal-close {
+    z-index: 3;
+    color: #24391f;
+    background: rgba(250, 251, 242, 0.85);
+    box-shadow: 0 0 0 1px #c8b274;
+}
+
+.an-modal--greenhouse .an-modal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.an-modal--greenhouse .an-modal-title {
+    flex: 1 1 100%;
+    order: -1;
+    padding: 0.5rem 1.5rem 0.7rem;
+    border: 1px solid #c8b274;
+    border-radius: 0.5rem;
+    background: linear-gradient(100deg, #f8f8ec, #dfe6cf);
+    box-shadow: 0 3px 8px rgba(60, 80, 40, 0.2), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+}
+
+.an-modal--greenhouse .an-modal-tag {
+    font-weight: 700;
+}
+
+.an-modal--greenhouse .an-modal-media {
+    padding: 0.7rem;
+    border: 1px solid #c8b274;
+    border-radius: 1.2rem;
+    background: rgba(251, 252, 245, 0.75);
+    box-shadow: 0 4px 12px rgba(60, 80, 40, 0.2);
+    aspect-ratio: auto;
+}
+
+.an-modal--greenhouse .an-modal-media img,
+.an-modal--greenhouse .an-modal-media .q-img {
+    position: relative;
+    height: auto;
+    border-radius: 0.7rem;
+    aspect-ratio: 1323 / 440;
+}
+
+/* o conteúdo da tela fica na metade de cima */
+.an-modal--greenhouse .an-modal-media img {
+    object-position: top !important;
+}
+
+.an-modal--greenhouse .an-modal-media .q-img img {
+    position: absolute;
+    height: 100%;
+}
+
+/* descrição e tecnologias ocupam áreas próprias da grade */
+.an-modal--greenhouse .an-modal-info {
+    display: contents;
+}
+
+.an-modal--greenhouse .an-modal-desc {
+    grid-area: desc;
+    padding: 1rem 1.25rem;
+    border-radius: 0.9rem;
+    background: rgba(251, 252, 245, 0.7);
+    box-shadow: 0 2px 8px rgba(60, 80, 40, 0.15);
+}
+
+.an-modal--greenhouse .an-modal-tech {
+    grid-area: tech;
+    position: relative;
+    z-index: 2;
+    flex-flow: column;
+    gap: 0.6rem;
+    margin: 2rem 0 0;
+    counter-reset: tech;
+}
+
+.an-modal--greenhouse .an-modal-tech li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #c8b274;
+    border-radius: 0.5rem;
+    background: linear-gradient(100deg, rgba(248, 249, 238, 0.95), rgba(214, 223, 196, 0.9));
+    box-shadow: 0 2px 6px rgba(60, 80, 40, 0.2);
+    counter-increment: tech;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.an-modal--greenhouse .an-modal-tech li::before {
+    flex: none;
+    width: 1.6rem;
+    padding: 0.2rem 0 0.7rem;
+    background: #fffef4;
+    clip-path: polygon(22% 0, 78% 0, 100% 32%, 50% 100%, 0 32%);
+    content: counter(tech);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.an-modal--greenhouse .an-modal-foot {
+    z-index: 2;
+    text-align: center;
+}
+
+.an-modal--greenhouse .an-modal-link {
+    padding: 0.75rem 2.5rem;
+    border: 1px solid #c8b274;
+    border-radius: 2rem;
+    color: #f8f8ec;
+    background: #2c4d27;
+    font-weight: 700;
+}
+
+.greenhouse-foliage {
+    overflow: visible;
+}
+
+.greenhouse-vine {
+    width: 34rem;
+}
+
+.greenhouse-vine.a {
+    top: -1.9rem;
+    left: 1rem;
+}
+
+.greenhouse-vine.b {
+    right: 1rem;
+    bottom: -1.7rem;
+    transform: scaleX(-1);
+}
+
+.greenhouse-fern.a {
+    top: -1.5rem;
+    right: -1.25rem;
+    width: 11rem;
+    transform: rotate(165deg);
+}
+
+.greenhouse-foliage.b {
+    right: -2rem;
+    bottom: -0.75rem;
+    width: 12rem;
+}
+
+.greenhouse-blossoms.b {
+    top: -2rem;
+    left: -1.75rem;
+    width: 8rem;
+    transform: rotate(20deg);
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 900px) {
+    .poupas-squiggle,
+    .poupas-star.e {
+        display: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .an-modal {
+        padding: 3.5rem 1rem;
+    }
+
+    .an-modal .an-modal-panel {
+        grid-template: "head" auto "media" auto "info" auto "foot" auto / minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .an-modal--poupas .an-modal-panel {
+        padding: 3.25rem 1.5rem 1.75rem;
+    }
+
+    .an-modal--poupas .an-modal-tag {
+        top: -4.4rem;
+        left: 2rem;
+        max-width: calc(100% - 7.5rem);
+        padding: 0.4rem 1rem;
+        font-size: 0.75rem;
+    }
+
+    .an-modal--poupas .an-modal-foot {
+        min-height: 13rem;
+        align-items: flex-start;
+        padding: 1.25rem;
+    }
+
+    .poupas-mascot {
+        right: 5.85rem;
+        bottom: 3.65rem;
+        width: 3.3rem;
+    }
+
+    .poupas-half {
+        right: 4rem;
+        bottom: 2.2rem;
+        width: 7rem;
+    }
+
+    .poupas-poup {
+        right: 9.45rem;
+        bottom: 2.35rem;
+        width: 7.4rem;
+    }
+
+    .poupas-star.b {
+        right: 2.5rem;
+    }
+
+    .poupas-star.d {
+        right: 12rem;
+        bottom: 7.5rem;
+        width: 2.6rem;
+    }
+
+    .poupas-star.g {
+        right: 2rem;
+        bottom: 3rem;
+        width: 2.2rem;
+    }
+
+    .poupas-apple,
+    .poupas-squiggle,
+    .poupas-star.c,
+    .poupas-star.e,
+    .poupas-star.f,
+    .pindorama-burst.a,
+    .meet-search,
+    .meet-icon {
+        display: none;
+    }
+
+    .an-modal--meet-tea .an-modal-panel {
+        padding: 4.25rem 1.5rem 2.25rem 1rem;
+    }
+
+    .an-modal--meet-tea .an-modal-info,
+    .an-modal--meet-tea .an-modal-foot {
+        margin: 0;
+    }
+
+    .an-modal--meet-tea .an-modal-media {
+        padding: 4.4rem 0.6rem 0.6rem;
+    }
+
+    .an-modal--pindorama .an-modal-panel {
+        padding: 2rem 1.25rem 0;
+        border-width: 0.75rem;
+        border-radius: 2.25rem;
+    }
+
+    .an-modal--pindorama .an-modal-foot {
+        padding-top: 4.5rem;
+    }
+
+    .pindorama-sun {
+        top: 0.75rem;
+        left: 0.75rem;
+        width: calc(100% - 1.5rem);
+        border-radius: 1.5rem 1.5rem 2rem 2rem;
+    }
+
+    .an-modal--seren .an-modal-panel {
+        gap: 0;
+        min-height: 0;
+        padding: 2.5rem 1rem 0 2rem;
+    }
+
+    .an-modal--seren .an-modal-panel::before {
+        grid-area: 1 / 1 / -1 / 2;
+        margin: 0;
+    }
+
+    .an-modal--seren .an-modal-media {
+        margin: 2rem 1.75rem 0.75rem 1.25rem;
+        transform: rotate(-3deg);
+    }
+
+    .seren-garland {
+        width: 15rem;
+    }
+
+    .an-modal--greenhouse .an-modal-panel {
+        padding: 3.25rem 1.25rem 8.5rem;
+    }
+
+    .an-modal--greenhouse .an-modal-info {
+        display: block;
+    }
+
+    .an-modal--greenhouse .an-modal-tech {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 1.25rem;
+    }
+
+    .an-modal--greenhouse .an-modal-tech li {
+        font-size: 1.1rem;
+    }
+
+    .greenhouse-vine {
+        width: 18rem;
+    }
+
+    .greenhouse-vine.a {
+        top: -1rem;
+        left: 2.5rem;
+    }
+
+    .greenhouse-foliage.b {
+        width: 9rem;
+    }
+
+    .greenhouse-blossoms.b {
+        left: -0.5rem;
+        width: 5.5rem;
+    }
+
+    .greenhouse-fern {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .an-modal-panel {
+        animation: none;
+    }
+}

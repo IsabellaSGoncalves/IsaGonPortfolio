@@ -9,7 +9,9 @@
       "JavaScript",
       "Firebase"
     ],
-    "img": "Images/MeetTea.png"
+    "img": "Images/MeetTea.png",
+    "img_card": "Images/meettea_card.png",
+    "theme": "meet-tea"
   },
   {
     "title": "Seren [https://github.com/Best-of-the-class/sistema-gerenciamento-psicologia]",
@@ -22,7 +24,9 @@
       "Node.js",
       "Express"
     ],
-    "img": "Images/Seren.png"
+    "img": "Images/Seren.png",
+    "img_card": "Images/seren_card.png",
+    "theme": "seren"
   },
   {
     "title": "Pindorama [https://github.com/Best-of-the-class/sistema-web-pindorama]",
@@ -36,7 +40,9 @@
       "Docker",
       "PostGreSQL"
     ],
-    "img": "Images/Pindorama.png"
+    "img": "Images/Pindorama.png",
+    "img_card": "Images/pindorama_card.png",
+    "theme": "pindorama"
   },
   {
     "title": "Poupas [https://github.com/Best-of-the-class/Poupas]",
@@ -50,6 +56,20 @@
       "GO",
       "PostGreSQL"
     ],
-    "img": "Images/Poupas.png"
+    "img": "Images/Poupas.png",
+    "img_card": "Images/poupas_card.png",
+    "theme": "poupas"
+  },
+  {
+    "title": "Greenhouse [https://github.com/TheLovelace/Greenhouse]",
+    "tag": "Multi-platform Full-stack Developer",
+    "year": "2026 - 2º Semestre",
+    "desc": "O Greenhouse é uma aplicação web e mobile para monitoramento de estufas inteligentes, permitindo o controle de temperatura, umidade e iluminação, além de fornecer alertas em tempo real para otimizar o crescimento das plantas e reduzir desperdícios.",
+    "tech": [
+      "Kotlin","Jetpack Compose","Spring Boot","PostGreSQL"
+    ],
+    "img": "Images/Greenhouse.png",
+    "img_card": "Images/greenhouse_card.png",
+    "theme": "greenhouse"
   }
 ]

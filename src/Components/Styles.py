@@ -7,12 +7,12 @@ def load_styles() -> str:
     components_path = ROOT / "src" / "Components"
     css = "\n".join(
         (components_path / filename).read_text(encoding="utf-8")
-        for filename in ("Base.css", "Profile.css", "Carousel.css", "Skills.css")
+        for filename in ("Base.css", "Profile.css", "Carousel.css", "Modal.css", "Skills.css")
     )
     fonts = """
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Boogaloo&family=Nunito:wght@400;600;700;900&family=Pixelify+Sans:wght@400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     """
     reveal_script = """
     <script>
